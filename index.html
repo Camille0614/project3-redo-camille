@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Bubbles</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #f0bbca, #f6dce4, #e3c6dc);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            height: 100vh;
+        }
+
+        .cell {
+            position: relative;
+        }
+
+        .bubble {
+            border-radius: 50%;
+            position: absolute;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .small {
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) translateX(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(15px) scale(1.1);
+            }
+
+            100% {
+                transform: translateY(0px) translateX(0px) scale(1);
+            }
+        }
+
+        @keyframes float2 {
+            0% {
+                transform: translateY(0px) translateX(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(20px) translateX(-15px) scale(0.85);
+            }
+
+            100% {
+                transform: translateY(0px) translateX(0px) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(0.8);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container"></div>
+
+    <script>
+        let container = document.getElementById("container");
+
+        let colors = [
+            "#ffffff",
+            "#e98eae",
+            "#cf91b3",
+            "#d5c4ed",
+            "#b9d9e8",
+            "#d6e5cd",
+            "#fff0bc",
+            "#fff5e9"
+        ];
+
+        let rows = 5;
+        let columns = 6;
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < columns; c++) {
+
+                let cell = document.createElement("div");
+                cell.classList.add("cell");
+
+                let bubble = document.createElement("div");
+                bubble.classList.add("bubble");
+
+                let size = Math.random() * 160 + 40;
+                let color = colors[Math.floor(Math.random() * colors.length)];
+
+                bubble.style.width = size + "px";
+                bubble.style.height = size + "px";
+
+                bubble.style.top = Math.random() * 50 + "%";
+                bubble.style.left = Math.random() * 50 + "%";
+
+                let type = Math.random();
+
+                if (type < 0.4) {
+                    bubble.style.backgroundColor = color;
+                    bubble.style.opacity = 0.85;
+
+                } else if (type < 0.75) {
+                    bubble.style.backgroundColor = color;
+                    bubble.style.opacity = 0.4;
+
+                } else {
+                    bubble.style.backgroundColor = "transparent";
+                    bubble.style.border = "2px solid " + color;
+                    bubble.style.opacity = 0.9;
+                }
+
+                if (Math.random() > 0.5) {
+                    bubble.style.animationName = "float2";
+                }
+
+                bubble.style.animationDuration = (Math.random() * 8 + 6) + "s";
+                bubble.style.animationDelay = (-Math.random() * 8) + "s";
+
+                cell.appendChild(bubble);
+
+                if (Math.random() > 0.5) {
+
+                    let smallBubble = document.createElement("div");
+                    smallBubble.classList.add("bubble", "small");
+
+                    let smallSize = Math.random() * 25 + 10;
+
+                    smallBubble.style.width = smallSize + "px";
+                    smallBubble.style.height = smallSize + "px";
+
+                    smallBubble.style.backgroundColor =
+                        colors[Math.floor(Math.random() * colors.length)];
+
+                    smallBubble.style.top = Math.random() * 100 + "%";
+                    smallBubble.style.left = Math.random() * 100 + "%";
+
+                    cell.appendChild(smallBubble);
+                }
+
+                container.appendChild(cell);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
